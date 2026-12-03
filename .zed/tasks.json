@@ -1,18 +1,9 @@
 [
   {
     "label": "Build",
-    "command": "cmd",
-    "args": ["/c", "build.bat"],
+    "command": "./build.sh",
     "use_new_terminal": false,
     "reveal": "no_focus",
-    "hide": "on_success"
-  },
-  {
-    "label": "Clean",
-    "command": "cmd",
-    "args": ["/c", "build.bat", "clean"],
-    "use_new_terminal": false,
-    "reveal": "no_focus",
-    "hide": "on_success"
+    // "hide": "on_success"
   }
 ]

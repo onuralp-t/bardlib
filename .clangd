@@ -2,8 +2,40 @@ CompileFlags:
   Add:
     - -xc
     - -std=c23
-    - -Wno-incompatible-library-redeclaration
-Completion:
-  HeaderInsertion: Never
+    - -Weverything
+    - -Wno-c++-compat
+    - -Wno-c++98-compat
+    - -Wno-c++98-compat-pedantic
+    - -Wno-pre-c23-compat
+    - -Wno-pre-c23-compat-pedantic
+    - -Wno-pre-c11-compat
+    - -Wno-declaration-after-statement  # Allow mixed declarations & statements (C99+)
+    - -Wno-switch-default               # Allow exhaustive enum switches without default:
+    - -Wno-unsafe-buffer-usage          # C++ Safe Buffers check (flags normal C indexing)
+    - -Wno-disabled-macro-expansion     # Noisy in libc/UCRT system headers
+    - -Wno-padded                       # Remove this line if you want struct-padding notices
+    - -Wno-missing-prototypes
+    - -Wno-unused-macros
+
 Diagnostics:
   UnusedIncludes: None
+  Includes:
+    AnalyzeAngledIncludes: true
+
+  ClangTidy:
+    FastCheckFilter: None               # Run all checks regardless of latency filter
+    Add:
+      - "bugprone-*"
+      - "cert-*"
+      - "performance-*"
+      - "portability-*"
+      - misc-confusable-identifiers
+      - misc-definitions-in-headers
+      - misc-misplaced-const
+      - misc-redundant-expression
+      - misc-unused-parameters
+    # Uncomment any check below if it proves too noisy for your style:
+    # Remove:
+    #   - bugprone-easily-swappable-parameters
+    CheckOptions:
+      bugprone-unsafe-functions.ReportMoreUnsafeFunctions: true
