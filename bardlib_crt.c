@@ -12,7 +12,7 @@ bool sb_push_char(String_Builder *sb, char ch) {
 
     bool length_too_small = (sb->length + 1) >= sb->capacity;
 
-    bool capacity_cant_grow_more = sb->capacity >= (int64_t)((float)INT64_MAX / 2.f);
+    bool capacity_cant_grow_more = sb->capacity >= INT64_MAX >> 2;
 
     if (capacity_cant_grow_more && length_too_small) {
         return false;
@@ -20,7 +20,7 @@ bool sb_push_char(String_Builder *sb, char ch) {
 
     if (length_too_small) {
 
-        if (sb->capacity >= (int64_t)((float)INT64_MAX / 2.f)) {
+        if (sb->capacity >= INT64_MAX >> 2) {
             return false;
         }
 
@@ -37,6 +37,7 @@ bool sb_push_char(String_Builder *sb, char ch) {
     sb->buffer[sb->length++] = ch;
     return true;
 }
+
 bool sb_push_cstr(String_Builder *sb, char *buffer);
 bool sb_push_string(String_Builder *sb, String *s);
 
